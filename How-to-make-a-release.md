@@ -36,3 +36,5 @@
 - Use the GitHub feature "Releases" to make a new release, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
 
 - close milestone on GitHub
+
+- add `.dev0` to the version in `__init__.py`
