@@ -8,7 +8,9 @@
 - edit version in `__init__.py` ... we use `X.X`, ... and `X.X.dev0` for development versions
 - edit `whats_new.rst` according to the schema that was used for previous releases (changelog, bug, api)
     - for releases, we also add an authors section (this is not present for the "current" section)
-    - run `git shortlog v0.1..HEAD --summary --numbered` (replace the version tag to the most recent version) to find contributor names for this release
+    - run `git shortlog v0.1..HEAD --summary --numbered` (replace the version tag to the most recent version) to find 
+contributor names for this release
+    - manually add authors who have done a lot of work (reviewing, advising, ...) but don't show up in the shortlog because they did not submit PRs
     - Then order the names alphabetically and add to the last section of the version-to-be-released's changelog
 - in `.circle/config.yml` change `maint/0.X` to the version to be released
 - merge the PR into master using SQUASH and merge ... the release PR should be a single commit
@@ -33,8 +35,9 @@
 - run `twine upload dist/*` to upload to pypi
 
 # Finalize the release:
-- Use the GitHub feature "Releases" to make a new release, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
-
+- make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/master`
+- push the tag to GitHub: `git push upstream v0.2`
+- use the GitHub feature "Releases" to make a new release on the newly pushed tag, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
 - close milestone on GitHub
-
 - add `.dev0` to the version in `__init__.py`
+- add a `current` section to the changelog `whats_new.rst`
