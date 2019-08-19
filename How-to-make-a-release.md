@@ -16,7 +16,7 @@ contributor names for this release
 - merge the PR into master using SQUASH and merge ... the release PR should be a single commit
 
 # Test the software:
-- from your PR branch first run `pip install -e .` and then `make` and make `build-doc` and assert that all runs without errors
+- from your PR branch first run `pip install -e .` and then `make` and `make build-doc` and assert that all runs without errors
     - inspect the built docs for errors
 
 # Prepare for pushing to pypi:
@@ -25,7 +25,9 @@ contributor names for this release
 - Upload to test-pypi:
     - upload to test-pypi `twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
     - inspect it
-    - test it via `pip install --index-url https://test.pypi.org/simple/ your-package`
+    - test it via `pip install --index-url https://test.pypi.org/simple/ mne-bids`
+        - you might want to do this install in a separate environment
+        - the `-vvv` flag and `-no-cache-dir` flag might come in handy if it is not working as expected
 
 # Prepare stable docs:
 - from master, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
