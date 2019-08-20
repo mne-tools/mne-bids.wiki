@@ -27,7 +27,7 @@ contributor names for this release
     - inspect it
     - test it via `pip install --index-url https://test.pypi.org/simple/ mne-bids`
         - you might want to do this install in a separate environment
-        - the `-vvv` flag and `-no-cache-dir` flag might come in handy if it is not working as expected
+        - the `-vvv` flag and `--no-cache-dir` flag might come in handy if it is not working as expected
 
 # Prepare stable docs:
 - from master, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
