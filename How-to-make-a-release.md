@@ -9,7 +9,7 @@
         - `circleci/config.yml`
         - `appveyor.yml`
         - `environment.yml`
-        - `/doc/binder-requirements.txt`
+        - `/doc/environment.yml`
 
 # Start a new PR, preparing a release:
 
