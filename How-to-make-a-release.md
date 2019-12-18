@@ -1,14 +1,14 @@
 # Table of contents
-* [Before making a release](#before)
-* [Start a new PR, preparing a release](#prepare)
-* [Test the software](#test)
-* [Prepare for pushing to PyPI](#prepare-pypi)
-* [Prepare stable docs](#docs)
-* [Push to PyPI](#publish-pypi)
-* [Finalize the release](#finalize)
-* [Updating the conda package](#conda)
+* [Before making a release](#before-making-a-release)
+* [Start a new PR, preparing a release](#start-a-new-pr-preparing-a-release)
+* [Test the software](#test-the-software)
+* [Prepare for pushing to PyPI](#prepare-for-pushing-to-pypi)
+* [Prepare stable docs](#prepare-stable-docs)
+* [Push to PyPI](#push-to-pypi-needs-admin-access)
+* [Finalize the release](#finalize-the-release)
+* [Updating the conda package](#updating-the-conda-package)
 
-# [Before making a release](#before)
+# Before making a release
 
 - Make sure all milestones are achieved or migrated to the next version
 - Make sure the CI passes on master
@@ -21,7 +21,7 @@
         - `environment.yml`
         - `/doc/environment.yml`
 
-# [Start a new PR, preparing a release](prepare)
+# Start a new PR, preparing a release
 
 - edit version in `__init__.py` ... we use `X.X`, ... and `X.X.dev0` for development versions
 - edit `whats_new.rst` according to the schema that was used for previous releases (changelog, bug, api)
@@ -33,11 +33,11 @@ contributor names for this release
 - in `.circle/config.yml` change `maint/0.X` to the version to be released
 - merge the PR into master using SQUASH and merge ... the release PR should be a single commit
 
-# [Test the software](#test)
+# Test the software
 - from your PR branch first run `pip install -e .` and then `make` and `make build-doc` and assert that all runs without errors
     - inspect the built docs for errors
 
-# [Prepare for pushing to PyPI](#prepare-pypi)
+# Prepare for pushing to PyPI
 - run `pip install -U setuptools wheel twine` to prepare for building the dist
 - run `python setup.py sdist bdist_wheel` ... build the dist
 - Upload to test-pypi:
@@ -47,14 +47,14 @@ contributor names for this release
         - you might want to do this install in a separate environment
         - the `-vvv` flag and `--no-cache-dir` flag might come in handy if it is not working as expected
 
-# [Prepare stable docs](#docs)
+# Prepare stable docs
 - from master, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
 - push the `maint/0.2` branch to upstream ... the docs should be built automatically by circle CI and pushes to the gh-pages branch
 
-# [Push to pypi (needs admin access)](#publish-pypi)
+# Push to PyPI (needs admin access)
 - run `twine upload dist/*` to upload to pypi
 
-# [Finalize the release](#finalize)
+# Finalize the release
 - make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/master`
 - push the tag to GitHub: `git push upstream v0.2`
 - use the GitHub feature "Releases" to make a new release on the newly pushed tag, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
@@ -62,7 +62,7 @@ contributor names for this release
 - add `.dev0` to the version in `__init__.py`
 - add a `current` section to the changelog `whats_new.rst`
 
-# [Updating the conda package](#conda)
+# Updating the conda package
 
 The [conda-forge](https://conda-forge.org) channel includes a `conda` package of `mne-bids`.
 A dedicated [git repository](https://github.com/conda-forge/mne-bids-feedstock),
