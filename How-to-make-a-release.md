@@ -1,6 +1,6 @@
 # Table of contents
 * [Before making a release](#before)
-* [Start a new PR, preparing a release](prepare)
+* [Start a new PR, preparing a release](#prepare)
 * [Test the software](#test)
 * [Prepare for pushing to PyPI](#prepare-pypi)
 * [Prepare stable docs](#docs)
