@@ -35,6 +35,8 @@ relevant issues and PRs:
     - if it contains `dev` the `filepath_prefix` becomes `dev`, leading to the dev docs
     - else if is assumed that `__version__` points to a stable release `X.Y` and we prepend a `v`, leading to the `vX.Y` docs
 
+**BINDER MAY NOT WORK FOR ALL EXAMPLES. SEE: https://github.com/sphinx-gallery/sphinx-gallery/issues/628**
+
 **further notes:**
 
 - the currently stable docs are actually duplicated: 
