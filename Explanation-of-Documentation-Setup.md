@@ -1,5 +1,7 @@
 # 2020-03-24 to date
 
+**General workflow:**
+
 - CircleCI builds the documentation on each PR and uploads artifacts for inspection
 - once a PR is merged and CircleCI thus runs on the `master` branch, the *deploy* job is being run
     - the *deploy* job takes the built docs and pushes them to a `dev` directory on the `gh-pages` branch, leaving all other files and other folders alone
@@ -17,14 +19,16 @@
     - Note: A given version furthermore contains links to all previous versions, but NOT the following versions.
     - E.g., `v0.2` has links to *stable* (which could currently be `v0.6`), *dev*, and `v0.1` ... but not versions `v0.3`, `v0.4`, `v0.5`
 
-Notes on binder:
+**Notes on binder:**
+
 - each sphinx-gallery example will have a "binder" link at the bottom
 - this binder link will lead to a subdirectory on the `gh-pages` branch through the `filepath_prefix` argument
 - the `filepath_prefix` argument is constructed by parsing the current `__version__`
     - if it contains `dev` the `filepath_prefix` becomes `dev`, leading to the dev docs
     - else if is assumed that `__version__` points to a stable release `X.Y` and we prepend a `v`, leading to the `vX.Y` docs
 
-further notes:
+**further notes:**
+
 - the currently stable docs are actually duplicated: 
     - once in their own `vX.Y` directory
     - another time in the `stable` directory
@@ -32,6 +36,8 @@ further notes:
 
 
 # 2017 until 2020-03-24
+
+**General workflow:**
 
 - The docs were being built via a `make install` call and then uploaded (first manually, but later on via CircleCI) to the `gh-pages` branch.
 - This was done upon each stable release, hence only the *stable* docs were available.
