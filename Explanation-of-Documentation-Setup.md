@@ -1,5 +1,13 @@
 # 2020-03-24 to date
 
+relevant issues and PRs:
+- https://github.com/mne-tools/mne-bids/pull/364
+- https://github.com/mne-tools/mne-bids/pull/366
+- https://github.com/mne-tools/mne-bids/pull/367
+- https://github.com/mne-tools/mne-bids/pull/369
+- https://github.com/mne-tools/mne-bids/pull/370
+- https://github.com/mne-tools/mne-bids/pull/371
+
 **General workflow:**
 
 - CircleCI builds the documentation on each PR and uploads artifacts for inspection
@@ -21,8 +29,8 @@
 
 **Notes on binder:**
 
-- each sphinx-gallery example will have a "binder" link at the bottom
-- this binder link will lead to a subdirectory on the `gh-pages` branch through the `filepath_prefix` argument
+- each sphinx-gallery example will have a ["binder"](https://mybinder.org/) link at the bottom (see [docs](https://sphinx-gallery.github.io/stable/configuration.html#binder-links))
+- this binder link will lead to a subdirectory on the `gh-pages` branch through the `filepath_prefix` argument (see [conf.py](https://github.com/mne-tools/mne-bids/blob/master/doc/conf.py))
 - the `filepath_prefix` argument is constructed by parsing the current `__version__`
     - if it contains `dev` the `filepath_prefix` becomes `dev`, leading to the dev docs
     - else if is assumed that `__version__` points to a stable release `X.Y` and we prepend a `v`, leading to the `vX.Y` docs
@@ -35,13 +43,14 @@
 - this is important to get a meaningful link: `mne.tools/mne-bids/stable` instead of `.../vX.Y`, and it's also important for the binder setup to work
 
 
-# 2017 until 2020-03-24
+# 2017-04-24 until 2020-03-24
 
 **General workflow:**
 
-- The docs were being built via a `make install` call and then uploaded (first manually, but later on via CircleCI) to the `gh-pages` branch.
+- The docs were being built via a `make install` call and then uploaded (first manually, but [later on via CircleCI](https://github.com/mne-tools/mne-bids/pull/115)) to the `gh-pages` branch.
 - This was done upon each stable release, hence only the *stable* docs were available.
-- Later on, the *latest* (dev) docs were available through the CircleCI build artifacts, which can be linked to by constructing a link with some keywords:
+- Later on (2019-07-09), the *latest* (dev) docs were available through the CircleCI build artifacts, which can be linked to by constructing a link with some keywords:
     - `https://circleci.com/api/v1.1/project/github/mne-tools/mne-bids/latest/artifacts/0/html/index.html?branch=master`
     - The condition for this is, that the last CircleCI job to run in a build will produce the `html/index.html` artifact.
+    - see [#216](https://github.com/mne-tools/mne-bids/pull/216)
 - Issue: Previous doc versions were not available, no dropdown menu to select *dev* vs. *stable* docs
