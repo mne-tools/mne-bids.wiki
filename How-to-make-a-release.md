@@ -23,7 +23,8 @@
 
 # Start a new PR, preparing a release
 
-- edit version in `__init__.py` ... we use `X.X`, ... and `X.X.dev0` for development versions
+- edit version in `__init__.py` ... we use `X.Y`, ... and `X.Y.dev0` for development versions
+- add a line to `doc/_templates/navbar.html` reflecting a new release. E.g., if the release is `0.2`, add the following line in the proper place: `<li><a href="https://mne.tools/mne-bids/v0.2/index.html">v0.2</a></li>`
 - edit `whats_new.rst` according to the schema that was used for previous releases (changelog, bug, api)
     - for releases, we also add an authors section (this is not present for the "current" section)
     - run `git shortlog v0.1..HEAD --summary --numbered` (replace the version tag to the most recent version) to find 
@@ -49,7 +50,13 @@ contributor names for this release
 
 # Prepare stable docs
 - from master, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
-- push the `maint/0.2` branch to upstream ... the docs should be built automatically by circle CI and pushes to the gh-pages branch
+- push the `maint/0.2` branch to upstream
+- build the docs from this `maint/0.2` branch (everything should work because we checked it in the steps before), using `make build-docs`, resulting in contents in the `doc/_build/html` folder.
+- on the `gh-pages` branch:
+    - add a new folder `v0.2` where you put the contents of `doc/_build/html`
+    - replace the contents of the `stable` folder with the contents of `doc/_build/html`
+    - this is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
+    - push all of this, so that it's upstream in mne-tools's `gh-pages` branch
 
 # Push to PyPI (needs admin access)
 - run `twine upload dist/*` to upload to pypi
