@@ -31,7 +31,6 @@
 contributor names for this release
     - manually add authors who have done a lot of work (reviewing, advising, ...) but don't show up in the shortlog because they did not submit PRs
     - Then order the names alphabetically and add to the last section of the version-to-be-released's changelog
-- in `.circle/config.yml` change `maint/0.X` to the version to be released
 - merge the PR into master using SQUASH and merge ... the release PR should be a single commit
 
 # Test the software
