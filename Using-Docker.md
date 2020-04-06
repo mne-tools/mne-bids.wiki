@@ -19,7 +19,7 @@ See the [Dockerfile](https://github.com/sappelhoff/mne-bids/blob/docker/Dockerfi
 
 You can build the image yourself from the root of the `mne-bids` repo with the `Dockerfile` in place and docker installed by calling: `docker build -t mne_bids .`. The `-t` flag tags the resulting image as `"mne_bids"`.
 
-Else, you can simply pull the image from Docker Hub. In the following we prepend `sappelhoff/` to `mne_bids`, and append `:latest` which tells docker to pull the `mne_bids` from `sappelhoff`'s repository with the `latest` tag.
+Else, you can simply pull the image from Docker Hub. In the following we prepend `sappelhoff/` to `mne_bids`, and append `:latest`, resulting in `sappelhoff/mne_bids:latest`. This tells docker to pull the `mne_bids` image from `sappelhoff`'s repository with the `latest` tag.
 
 NOTE: Currently only the MNE-BIDS CLI is exposed in the docker image.
 
