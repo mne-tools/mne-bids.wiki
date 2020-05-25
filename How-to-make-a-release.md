@@ -15,11 +15,12 @@
     - If you are using the "master"/"dev" version for external packages in your CIs (e.g., `mne`, `bids-validator`), you will need to adjust this to point to a specific commit or stable version.
     - Else this will lead to problems in the future, when an old release of `mne-bids` will still use the `master` version in the CIs, for building the docs, etc.
     - Files to look at are:
-        - `.travis.yml`
+        - `.github/workflows/unit_tests.yml`
         - `circleci/config.yml`
-        - `appveyor.yml`
-        - `environment.yml`
-        - `/doc/environment.yml`
+        - `requirements.txt`
+        - `/doc/requirements.txt`
+        - and the `environment.yml` on the `gh-pages` branch, which is used for the BINDER compatibility.
+          see [sphinx-gallery-issue628](https://github.com/sphinx-gallery/sphinx-gallery/issues/628) and [issue comment on mne-bids PR #4333](https://github.com/mne-tools/mne-bids/pull/433#discussion_r429807695)
 
 # Start a new PR, preparing a release
 
