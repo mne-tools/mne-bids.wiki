@@ -31,6 +31,7 @@
     - for releases, we also add an authors section (this is not present for the "current" section)
     - run `git shortlog v0.1..HEAD --summary --numbered --email` (replace the version tag to the most recent version) to find 
 contributor names for this release
+    - if necessary, update the `.mailmap` file at this point, so that each author/contributor has one identity (name+email), instead of several
     - manually add authors who have done a lot of work (reviewing, advising, ...) but don't show up in the shortlog because they did not submit PRs
     - Then order the names alphabetically and add to the last section of the version-to-be-released's changelog
 - merge the PR into master using SQUASH and merge ... the release PR should be a single commit
