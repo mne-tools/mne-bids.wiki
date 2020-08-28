@@ -16,7 +16,7 @@ This path encodes for a number of different information on the recording.
 /storage/project-A/sub-01/ses-test/eeg/**sub-01_ses-test_task-visual_eeg.vhdr**
 
 ## Suffix
-/storage/project-A/sub-01/ses-test/**eeg**/sub-01_ses-test_task-visual_eeg.vhdr
+/storage/project-A/sub-01/ses-test/eeg/sub-01_ses-test_task-visual_**eeg**.vhdr
 
 ## Extension
 /storage/project-A/sub-01/ses-test/eeg/sub-01_ses-test_task-visual_eeg **.vhdr**
