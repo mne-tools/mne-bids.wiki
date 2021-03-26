@@ -12,9 +12,9 @@
 
 - Make sure all [milestones](https://github.com/mne-tools/mne-bids/milestones) are achieved (closed) or migrated to the next version
 - Also check the [projects](https://github.com/mne-tools/mne-bids/projects) page for open issues and either finish or migrate them to the next version
-- Make sure the CI passes on master
-    - If you are using the "master"/"dev" version for external packages in your CIs (e.g., `mne`, `bids-validator`), you will need to adjust this to point to a specific commit or stable version.
-    - Else this will lead to problems in the future, when an old release of `mne-bids` will still use the `master` version in the CIs, for building the docs, etc.
+- Make sure the CI passes on `main`
+    - If you are using the "main"/"dev" version for external packages in your CIs (e.g., `mne`, `bids-validator`), you will need to adjust this to point to a specific commit or stable version.
+    - Else this will lead to problems in the future, when an old release of `mne-bids` will still use the `main` version in the CIs, for building the docs, etc.
     - Files to look at are:
         - `.github/workflows/unit_tests.yml`
         - `circleci/config.yml`
@@ -34,7 +34,7 @@ contributor names for this release
     - if necessary, update the `.mailmap` file at this point, so that each author/contributor has one identity (name+email), instead of several
     - manually add authors who have done a lot of work (reviewing, advising, ...) but don't show up in the shortlog because they did not submit PRs
     - Then order the names alphabetically and add to the last section of the version-to-be-released's changelog
-- merge the PR into master using SQUASH and merge ... the release PR should be a single commit
+- merge the PR into main using SQUASH and merge ... the release PR should be a single commit
 
 # Test the software
 - from your PR branch first run `pip install -e .` and then `make` and `make build-doc` and assert that all runs without errors
@@ -52,7 +52,7 @@ contributor names for this release
 
 # Prepare stable docs
 
-- from master, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
+- from main, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
 - push the `maint/0.2` branch to upstream
 - build the docs from this `maint/0.2` branch (everything should work because we checked it in the steps before), using `make build-docs`, resulting in contents in the `doc/_build/html` folder.
 - on the `gh-pages` branch:
@@ -65,7 +65,7 @@ contributor names for this release
 - run `twine upload dist/*` to upload to pypi
 
 # Finalize the release
-- make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/master`
+- make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/main`
 - push the tag to GitHub: `git push upstream v0.2`
 - use the GitHub feature "Releases" to make a new release on the newly pushed tag, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
 - close milestone and project on GitHub ... open new milestone and project for next version, in case you did not do so already
