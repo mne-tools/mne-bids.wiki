@@ -11,7 +11,7 @@ relevant issues and PRs:
 **General workflow:**
 
 - CircleCI builds the documentation on each PR and uploads artifacts for inspection
-- once a PR is merged and CircleCI thus runs on the `master` branch, the *deploy* job is being run
+- once a PR is merged and CircleCI thus runs on the `main` branch, the *deploy* job is being run
     - the *deploy* job takes the built docs and pushes them to a `dev` directory on the `gh-pages` branch, leaving all other files and other folders alone
 - On the `gh-pages` branch there are several other subdirectories next to the already mentioned `dev` directory:
     - `stable`
@@ -30,7 +30,7 @@ relevant issues and PRs:
 **Notes on binder:**
 
 - each sphinx-gallery example will have a ["binder"](https://mybinder.org/) link at the bottom (see [docs](https://sphinx-gallery.github.io/stable/configuration.html#binder-links))
-- this binder link will lead to a subdirectory on the `gh-pages` branch through the `filepath_prefix` argument (see [conf.py](https://github.com/mne-tools/mne-bids/blob/master/doc/conf.py))
+- this binder link will lead to a subdirectory on the `gh-pages` branch through the `filepath_prefix` argument (see [conf.py](https://github.com/mne-tools/mne-bids/blob/main/doc/conf.py))
 - the `filepath_prefix` argument is constructed by parsing the current `__version__`
     - if it contains `dev` the `filepath_prefix` becomes `dev`, leading to the dev docs
     - else if is assumed that `__version__` points to a stable release `X.Y` and we prepend a `v`, leading to the `vX.Y` docs
@@ -52,7 +52,7 @@ relevant issues and PRs:
 - The docs were being built via a `make install` call and then uploaded (first manually, but [later on via CircleCI](https://github.com/mne-tools/mne-bids/pull/115)) to the `gh-pages` branch.
 - This was done upon each stable release, hence only the *stable* docs were available.
 - Later on (2019-07-09), the *latest* (dev) docs were available through the CircleCI build artifacts, which can be linked to by constructing a link with some keywords:
-    - `https://circleci.com/api/v1.1/project/github/mne-tools/mne-bids/latest/artifacts/0/html/index.html?branch=master`
+    - `https://circleci.com/api/v1.1/project/github/mne-tools/mne-bids/latest/artifacts/0/html/index.html?branch=main`
     - The condition for this is, that the last CircleCI job to run in a build will produce the `html/index.html` artifact.
     - see [#216](https://github.com/mne-tools/mne-bids/pull/216)
 - Issue: Previous doc versions were not available, no dropdown menu to select *dev* vs. *stable* docs
