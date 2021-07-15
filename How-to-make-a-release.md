@@ -26,7 +26,7 @@
 # Start a new PR, preparing a release
 
 - edit version in `__init__.py` ... we use `X.Y`, ... and `X.Y.dev0` for development versions
-- add a line to `doc/_templates/navbar.html` reflecting a new release. E.g., if the release is `0.2`, add the following line in the proper place: `<li><a href="https://mne.tools/mne-bids/v0.2/index.html">v0.2</a></li>`
+- add a line to the `html_context["versions_dropdown"]` dictionary in the `doc/conf.py` file reflecting a new release
 - edit `whats_new.rst` according to the schema that was used for previous releases (changelog, bug, api)
     - for releases, we also add an authors section (this is not present for the "current" section)
     - run `git shortlog v0.1..HEAD --summary --numbered --email` (replace the version tag to the most recent version) to find 
@@ -46,7 +46,7 @@ contributor names for this release
 - Upload to test-pypi:
     - upload to test-pypi `twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
     - inspect it
-    - test it via `pip install --index-url https://test.pypi.org/simple/ mne-bids`
+    - test it via `pip install --extra-index-url=https://test.pypi.org/simple/ mne-bids`
         - you might want to do this install in a separate environment
         - the `-vvv` flag and `--no-cache-dir` flag might come in handy if it is not working as expected
 
