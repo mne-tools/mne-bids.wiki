@@ -2,6 +2,10 @@
 
 # Docker
 
+## UPDATE 2021
+
+Everybody looking into this, should rather have a look at: https://github.com/mne-tools/mne-docker/
+
 ## Quickstart
 
 After [installing docker](https://docs.docker.com/install/), run one of the following:
