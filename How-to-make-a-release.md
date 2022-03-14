@@ -54,7 +54,7 @@ contributor names for this release
 
 - from main, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
 - push the `maint/0.2` branch to upstream
-- build the docs from this `maint/0.2` branch (everything should work because we checked it in the steps before), using `make build-docs`, resulting in contents in the `doc/_build/html` folder.
+- build the docs from this `maint/0.2` branch (everything should work because we checked it in the steps before), using `make build-doc`, resulting in contents in the `doc/_build/html` folder.
 - on the `gh-pages` branch:
     - add a new folder `v0.2` where you put the contents of `doc/_build/html`
     - replace the contents of the `stable` folder with the contents of `doc/_build/html`
