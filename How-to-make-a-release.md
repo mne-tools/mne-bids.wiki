@@ -97,7 +97,23 @@ contributor names for this release
 
 # How to make a patch release
 
-- Please be familiar with the usual release protocol (see above) before proceeding
+Please be familiar with the usual release protocol (see above) before proceeding.
+
+- First, checkout the `maint/0.2` (or whatever version was most recently released) branch
+- Then use `git cherry-pick <commit>` to add commits from `main` to `maint/0.2`
+- Make sure that you only add commits that are bug fixes
+- Make sure that the commits you add do not change dependencies or other infrastructure requirements
+- You most likely will need to resolve some merge conflicts, in particular with regards to the changelog
+    - make a new section in the changelog (`whats_new.rst`): `Version 0.2.1 (YYYY-MM-DD)`
+    - list all new changes in that section, and add the following intro sentence:
+    - > Version 0.2.1 is a patch release, all changes are listed below. For more complete information on the 0.2 version, see changelog below.
+
+Once you have added all commits that you want to release to the branch, continue as follows:
+
+- Update the version in `__init__.py`, commit it and open a PR with the target branch `maint/0.2`
+- Merge the PR and proceed with the release (see standard release protocol for more details on steps below)
+- Build the documentation and push the built docs to the `v0.2` and `stable` folders on the `gh-pages` branch
+- Build the distribution and push it to PyPI; also update conda-forge
 
 # Updating the conda package
 
