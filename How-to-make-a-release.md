@@ -20,6 +20,7 @@ MNE-BIDS loosely follows [semver](https://semver.org/):
 - On GitHub releases, the versions are prepended with a `v`, that is, `0.11` becomes `v0.11`. On PyPI, Conda-Forge, and for the `__version__` variable in `__init__.py` this is not the case.
 - While we are in the `0` major version, breaking changes are permitted without incrementing the major version (i.e., a minor release is okay).
 - The MNE-BIDS documentation is version-tracked only for major and minor versions. Patch releases get merged into the documentation version of the corresponding major/minor version. For example, for `0.11.1`, no new documentation version is created, but the documentation version of `0.11` is updated
+    - Note that this means that doc version updates from e.g., `0.11.1` will also occur in the doc version for `0.12`
 
 # Before making a release
 
