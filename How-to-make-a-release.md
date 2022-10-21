@@ -1,4 +1,6 @@
 # Table of contents
+
+* [Versioning of MNE-BIDS](#versioning-of-mne-bids)
 * [Before making a release](#before-making-a-release)
 * [Start a new PR, preparing a release](#start-a-new-pr-preparing-a-release)
 * [Test the software](#test-the-software)
@@ -6,9 +8,23 @@
 * [Prepare stable docs](#prepare-stable-docs)
 * [Push to PyPI](#push-to-pypi-needs-admin-access)
 * [Finalize the release](#finalize-the-release)
+* [How to make a patch release](#how-to-make-a-patch-release)
 * [Updating the conda package](#updating-the-conda-package)
 
+# Versioning of MNE-BIDS
+
+MNE-BIDS loosely follows [semver](https://semver.org/):
+
+- Versions consist of strings like `0.11.1`, where the components refer to `major.minor.patch` versions.
+- For versions where the `patch` is `0`, that component is omitted from the version, that is, `0.11.0` is simplified to `0.11`.
+- On GitHub releases, the versions are prepended with a `v`, that is, `0.11` becomes `v0.11`. On PyPI, Conda-Forge, and for the `__version__` variable in `__init__.py` this is not the case.
+- While we are in the `0` major version, breaking changes are permitted without incrementing the major version (i.e., a minor release is okay).
+- The MNE-BIDS documentation is version-tracked only for major and minor versions. Patch releases get merged into the documentation version of the corresponding major/minor version. For example, for `0.11.1`, no new documentation version is created, but the documentation version of `0.11` is updated
+
 # Before making a release
+
+**NOTE**: The instructions below all refer to a **major** or **minor** release.
+For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-release).
 
 - Make sure all [milestones](https://github.com/mne-tools/mne-bids/milestones) are achieved (closed) or migrated to the next version
 - Also check the [projects](https://github.com/mne-tools/mne-bids/projects) page for open issues and either finish or migrate them to the next version
@@ -37,10 +53,12 @@ contributor names for this release
 - merge the PR into main using SQUASH and merge ... the release PR should be a single commit
 
 # Test the software
+
 - from your PR branch first run `pip install -e .` and then `make` and `make build-doc` and assert that all runs without errors
     - inspect the built docs for errors
 
 # Prepare for pushing to PyPI
+
 - run `pip install -U setuptools wheel twine` to prepare for building the dist
 - run `python setup.py sdist bdist_wheel` ... build the dist
 - Upload to test-pypi:
@@ -62,15 +80,21 @@ contributor names for this release
     - push all of this, so that it's upstream in mne-tools's `gh-pages` branch
 
 # Push to PyPI (needs admin access)
+
 - run `twine upload dist/*` to upload to pypi
 
 # Finalize the release
+
 - make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/main`
 - push the tag to GitHub: `git push upstream v0.2`
 - use the GitHub feature "Releases" to make a new release on the newly pushed tag, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
 - close milestone and project on GitHub ... open new milestone and project for next version, in case you did not do so already
 - increment the version in `__init__.py` and append `.dev0`. E.g., after releasing `v0.2`, the `__version__` variable in `__init__.py` should be `0.2`. Now after the release it should be changed to `0.3.dev0` because this is the development version of `v0.3`
 - add a `current` section to the changelog `whats_new.rst`
+
+# How to make a patch release
+
+- Please be familiar with the usual release protocol (see above) before proceeding
 
 # Updating the conda package
 
