@@ -111,7 +111,7 @@ Please be familiar with the usual release protocol (see above) before proceeding
 Once you have added all commits that you want to release to the branch, continue as follows:
 
 - Update the version in `__init__.py`, commit it and open a PR with the target branch `maint/0.2`
-- Merge the PR and proceed with the release (see standard release protocol for more details on steps below)
+- Merge the PR via "rebase and merge" (**!**) and proceed with the release (see standard release protocol for more details on steps below)
 - Build the documentation and push the built docs to the `v0.2` and `stable` folders on the `gh-pages` branch
 - Build the distribution and push it to PyPI; also update conda-forge
 - Tag the version: `git tag -a -m "v0.2.1" v0.2.1 upstream/maint/0.2` and push it upstream: `git push upstream v0.2.1`
