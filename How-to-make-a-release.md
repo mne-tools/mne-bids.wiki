@@ -23,7 +23,9 @@ MNE-BIDS loosely follows [semver](https://semver.org/):
 
 # Before making a release
 
-**NOTE**: The instructions below all refer to a **major** or **minor** release.
+> **NOTE**
+>
+> The instructions below all refer to a **major** or **minor** release.
 For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-release).
 
 - Make sure all [milestones](https://github.com/mne-tools/mne-bids/milestones) are achieved (closed) or migrated to the next version
