@@ -57,7 +57,7 @@ contributor names for this release
 
 # Test the software
 
-- from your PR branch first run `pip install -e .` and then `make` and `make build-doc` and assert that all runs without errors
+- from your PR branch first run `pip install -e .` and then `make` and assert that all runs without errors
     - inspect the built docs for errors
 
 # Prepare for pushing to PyPI
