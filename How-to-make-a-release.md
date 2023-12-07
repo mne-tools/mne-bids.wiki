@@ -37,10 +37,7 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
     - Files to look at are:
         - `.github/workflows/unit_tests.yml`
         - `circleci/config.yml`
-        - `test_requirements.txt`
-        - `/doc/requirements.txt`
-        - and the `environment.yml` on the `gh-pages` branch, which is used for the [BINDER](https://mybinder.org/) compatibility.
-          see [sphinx-gallery-issue628](https://github.com/sphinx-gallery/sphinx-gallery/issues/628) and [issue comment on mne-bids PR #4333](https://github.com/mne-tools/mne-bids/pull/433#discussion_r429807695) ... please design the `environment.yml` file such that it will work with the most recent stable version of MNE-BIDS *after* the release you are currently preparing.
+        - `pyproject.toml`
 
 # Start a new PR, preparing a release
 
