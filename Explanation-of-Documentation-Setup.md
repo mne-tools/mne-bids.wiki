@@ -27,22 +27,12 @@ relevant issues and PRs:
     - Note: A given version furthermore contains links to all previous versions, but NOT the following versions.
     - E.g., `v0.2` has links to *stable* (which could currently be `v0.6`), *dev*, and `v0.1` ... but not versions `v0.3`, `v0.4`, `v0.5`
 
-**Notes on binder:**
-
-- each sphinx-gallery example will have a ["binder"](https://mybinder.org/) link at the bottom (see [docs](https://sphinx-gallery.github.io/stable/configuration.html#binder-links))
-- this binder link will lead to a subdirectory on the `gh-pages` branch through the `filepath_prefix` argument (see [conf.py](https://github.com/mne-tools/mne-bids/blob/main/doc/conf.py))
-- the `filepath_prefix` argument is constructed by parsing the current `__version__`
-    - if it contains `dev` the `filepath_prefix` becomes `dev`, leading to the dev docs
-    - else if is assumed that `__version__` points to a stable release `X.Y` and we prepend a `v`, leading to the `vX.Y` docs
-
-**BINDER MAY NOT WORK FOR ALL EXAMPLES. SEE: https://github.com/sphinx-gallery/sphinx-gallery/issues/628**
-
 **further notes:**
 
 - the currently stable docs are actually duplicated: 
     - once in their own `vX.Y` directory
     - another time in the `stable` directory
-- this is important to get a meaningful link: `mne.tools/mne-bids/stable` instead of `.../vX.Y`, and it's also important for the binder setup to work
+- this is important to get a meaningful link: `mne.tools/mne-bids/stable` instead of `.../vX.Y`
 
 
 # 2017-04-24 until 2020-03-24
