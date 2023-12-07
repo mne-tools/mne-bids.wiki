@@ -41,9 +41,8 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 
 # Start a new PR, preparing a release
 
-- edit version in `__init__.py` ... we use `X.Y`, ... and `X.Y.dev0` for development versions
 - add new lines to the `doc/_static/versions.json` file to reflect a new release
-- edit `whats_new.rst` according to the schema that was used for previous releases (changelog, bug, api)
+- edit `whats_new.rst` according to the schema that was used for previous releases (changelog, bug, api, code health, ...)
     - for releases, we also add an authors section (this is not present for the "current" section)
     - run `git shortlog v0.1..HEAD --summary --numbered --email` (replace the version tag to the most recent version) to find 
 contributor names for this release
@@ -54,13 +53,13 @@ contributor names for this release
 
 # Test the software
 
-- from your PR branch first run `pip install -e .` and then `make` and assert that all runs without errors
+- from your PR branch first run `pip install -e .[dev]` and then `make` and assert that all runs without errors
     - inspect the built docs for errors
 
 # Prepare for pushing to PyPI
 
-- run `pip install -U setuptools wheel twine` to prepare for building the dist
-- run `python setup.py sdist bdist_wheel` ... build the dist
+- run `pip install -U build twine` to prepare for building the dist
+- run `python -m build` ... build the dist and wheel
 - Upload to test-pypi:
     - upload to test-pypi `twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
     - inspect it
@@ -89,7 +88,6 @@ contributor names for this release
 - push the tag to GitHub: `git push upstream v0.2`
 - use the GitHub feature "Releases" to make a new release on the newly pushed tag, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
 - close milestone and project on GitHub ... open new milestone and project for next version, in case you did not do so already
-- increment the version in `__init__.py` and append `.dev0`. E.g., after releasing `v0.2`, the `__version__` variable in `__init__.py` should be `0.2`. Now after the release it should be changed to `0.3.dev0` because this is the development version of `v0.3`
 - move the newest changelog to `whats_new_previous_releases.rst` and edit `whats_new.rst` to reflect a new development cycle (it's "unreleased", and the subheadings won't have items)
 
 # How to make a patch release
@@ -107,12 +105,10 @@ Please be familiar with the usual release protocol (see above) before proceeding
 
 Once you have added all commits that you want to release to the branch, continue as follows:
 
-- Update the version in `__init__.py`, commit it and open a PR with the target branch `maint/0.2`
-- Merge the PR and proceed with the release (see standard release protocol for more details on steps below)
-- update your local `maint/0.2` branch (`git reset --hard upstream/maint/0.2`)
+- From the `maint/0.2` (for example) branch, make an annotated tag for the version: `git tag -a -m "v0.2.1" v0.2.1 upstream/main`
+- Push the tag upstream: `git push upstream v0.2.1`
 - Build the documentation and push the built docs to the `v0.2` and `stable` folders on the `gh-pages` branch
 - Build the distribution and push it to PyPI; also update conda-forge later (see more info below)
-- Tag the version: `git tag -a -m "v0.2.1" v0.2.1 upstream/maint/0.2` and push it upstream: `git push upstream v0.2.1`
 - Make a GitHub release of the version, using the new tag
 
 # Updating the conda package
