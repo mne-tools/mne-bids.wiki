@@ -54,7 +54,7 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
     1. edit the third dict in the list (for name: remove ` (stable)`; for version: add the version, e.g., `0.14`)
 - edit `whats_new.rst` according to the schema that was used for previous releases
     - make sure that the release specific authors section is accurate and up to date
-    - run `git shortlog v0.15..HEAD --summary --numbered --email` (replace the version tag to the most recently released version)
+    - run `git shortlog v0.15.0..HEAD --summary --numbered --email` (replace the version tag to the most recently released version)
       to find contributor names for this release
     - if necessary, update the `.mailmap` file at this point, so that each author/contributor has one identity (name+email), instead of several
     - manually add authors who have done a lot of work (reviewing, advising, ...) but don't show up in the shortlog because they did not submit PRs
@@ -63,9 +63,9 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 
 # Make the release and push it to PyPI
 
-- make an annotated tag for the version: `git tag -a -m "v0.15" v0.15 upstream/main`
-- push the tag to GitHub: `git push upstream v0.15`
-- use the GitHub feature "Releases" to make a new release on the newly pushed tag, for example, `v0.15`. Use `v0.15` also for the "Release title" field, and feel free to
+- make an annotated tag for the version: `git tag -a -m "v0.15.0" v0.15.0 upstream/main`
+- push the tag to GitHub: `git push upstream v0.15.0`
+- use the GitHub feature "Releases" to make a new release on the newly pushed tag, for example, `v0.15.0`. Use `v0.15.0` also for the "Release title" field, and feel free to
   "auto generate" release notes via GitHub
     - this should push the package to PyPI, see `.github/workflows/release.yml`
 
