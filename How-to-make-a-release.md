@@ -61,8 +61,17 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
     - Then order the names alphabetically and add to the relevant section of the version-to-be-released's changelog
 - merge the PR into main using SQUASH and merge ... the release PR should be a single commit
 
+# Make the release and push it to PyPI
+
+- make an annotated tag for the version: `git tag -a -m "v0.15" v0.15 upstream/main`
+- push the tag to GitHub: `git push upstream v0.15`
+- use the GitHub feature "Releases" to make a new release on the newly pushed tag, for example, `v0.15`. Use `v0.15` also for the "Release title" field, and feel free to
+  "auto generate" release notes via GitHub
+    - this should push the package to PyPI, see `.github/workflows/release.yml`
+
 # Prepare stable docs
 
+- wait until the most recent CI runs have completed
 - download the latest build artifacts from CircleCI: https://circleci.com/docs/artifacts/#downloading-all-artifacts-for-a-build-on-circleci
 - from main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
 - push the `maint/0.15` branch to upstream
@@ -72,14 +81,6 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
     - replace the contents of the `stable` folder with the contents of `doc/_build/html`
     - this is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
     - push all of this, so that it's upstream in mne-tools's `gh-pages` branch
-
-# Finalize the release
-
-- make an annotated tag for the version: `git tag -a -m "v0.15" v0.15 upstream/main`
-- push the tag to GitHub: `git push upstream v0.15`
-- use the GitHub feature "Releases" to make a new release on the newly pushed tag, for example, `v0.15`. Use `v0.15` also for the "Release title" field, and feel free to
-  "auto generate" release notes via GitHub
-    - this should push the package to PyPI, see `.github/workflows/release.yml`
 
 # Cleaning up
 
