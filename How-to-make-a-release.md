@@ -64,7 +64,7 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 - from main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
 - push the `maint/0.15` branch to upstream
 - on the `gh-pages` branch:
-    - first, look at the `git log` and squash as many meaningless commits since the last release as possible. These are the `doc updates [skip ci] ` commits ... we don't need to keep them. Simply find the last meaningful commit hash before a sequence of `doc updates [skip ci]` and then call `git rebase -i <hash>` with the hash you found, squashing all meaningless commits.
+    - first, look at the `git log` and squash as many meaningless commits since the last release as possible. These are the `doc updates [skip ci] ` commits ... we don't need to keep them. Simply find the last meaningful commit hash before a sequence of `doc updates [skip ci]` and then call `git rebase -i <hash>` with the hash you found, squashing all meaningless commits. Then commit and force push these updates to the gh-pages branch upstream.
     - add a new folder `v0.15` where you put the contents of the doc build artifacts
     - replace the contents of the `stable` folder with the same contents
     - this is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
