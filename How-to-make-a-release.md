@@ -71,8 +71,8 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 
 # Prepare stable docs
 
-- wait until the most recent CI runs have completed
-- download the latest build artifacts from the `build_docs` GitHub action step
+- wait until the most recent CI runs have completed (those triggered by pushing the tag!)
+- download the corresponding doc build artifacts from the `build_docs` GitHub action step
 - from main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
 - push the `maint/0.15` branch to upstream
 - clear the contents from the `doc/_build/html` folder, then paste the downloaded CircleCI build artifacts in there
