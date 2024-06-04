@@ -62,10 +62,9 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 - download the corresponding doc build artifacts from the `build_docs` GitHub action step
 - from main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
 - push the `maint/0.15` branch to upstream
-- clear the contents from the `doc/_build/html` folder, then paste the downloaded CircleCI build artifacts in there
 - on the `gh-pages` branch:
-    - add a new folder `v0.15` where you put the contents of `doc/_build/html`
-    - replace the contents of the `stable` folder with the contents of `doc/_build/html`
+    - add a new folder `v0.15` where you put the contents of the doc build artifacts
+    - replace the contents of the `stable` folder with the same contents
     - this is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
     - push all of this, so that it's upstream in mne-tools's `gh-pages` branch
 
