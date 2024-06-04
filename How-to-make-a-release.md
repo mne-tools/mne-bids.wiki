@@ -40,6 +40,7 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
        where you adjust `<version>` appropriately)
     1. edit the third dict in the list (for name: remove ` (stable)`; for version: add the version, e.g., `0.14`)
 - edit `whats_new.rst` according to the schema that was used for previous releases
+    - make sure you add the correct release date
     - make sure that the release specific authors section is accurate and up to date
     - run `git shortlog v0.15.0..HEAD --summary --numbered --email` (replace the version tag to the most recently released version)
       to find contributor names for this release
@@ -63,6 +64,7 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 - from main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
 - push the `maint/0.15` branch to upstream
 - on the `gh-pages` branch:
+    - first, look at the `git log` and squash as many meaningless commits since the last release as possible. These are the `doc updates [skip ci] ` commits ... we don't need to keep them. Simply find the last meaningful commit hash before a sequence of `doc updates [skip ci]` and then call `git rebase -i <hash>` with the hash you found, squashing all meaningless commits.
     - add a new folder `v0.15` where you put the contents of the doc build artifacts
     - replace the contents of the `stable` folder with the same contents
     - this is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
