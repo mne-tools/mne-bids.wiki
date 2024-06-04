@@ -1,16 +1,3 @@
-# Table of contents
-
-* [Versioning of MNE-BIDS](#versioning-of-mne-bids)
-* [Before making a release](#before-making-a-release)
-* [Start a new PR, preparing a release](#start-a-new-pr-preparing-a-release)
-* [Test the software](#test-the-software)
-* [Prepare for pushing to PyPI](#prepare-for-pushing-to-pypi)
-* [Prepare stable docs](#prepare-stable-docs)
-* [Push to PyPI](#push-to-pypi-needs-admin-access)
-* [Finalize the release](#finalize-the-release)
-* [How to make a patch release](#how-to-make-a-patch-release)
-* [Updating the conda package](#updating-the-conda-package)
-
 # Versioning of MNE-BIDS
 
 MNE-BIDS loosely follows [semver](https://semver.org/):
@@ -105,7 +92,7 @@ Once you have added all commits that you want to release to the branch, continue
 - From the `maint/0.15` (for example) branch, make an annotated tag for the version: `git tag -a -m "v0.15.1" v0.15.1 upstream/main`
 - Push the tag upstream: `git push upstream v0.15.1` and make a GitHub release of the version, using the new tag
     - this will build the distribution and push it to PyPI
-- Download the appropriate CircleCI build artifacts (for the docs) and push the built docs to the `v0.15` and `stable` folders on the `gh-pages` branch
+- Download the appropriate build artifacts for the docs as for a normal release and push the built docs to the `v0.15` and `stable` folders on the `gh-pages` branch
 
 # Updating the conda package
 
