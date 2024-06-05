@@ -32,48 +32,55 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 
 # Start a new PR, preparing a release
 
-- add new lines to the `doc/_static/versions.json` file to reflect a new release
-    1. copy the first dict in the list and paste it right below
-    1. increment the version value in the first dict in the list dict by a minor step (for name, e.g., `0.15` --> `0.16`)
-    1. edit the second dict in the the list (for name: `devel` --> `stable`; for version: `dev` --> `stable`; and for url:
+- Add new lines to the `doc/_static/versions.json` file to reflect a new release
+    1. Copy the first dict in the list and paste it right below
+    1. Increment the version value in the first dict in the list dict by a minor step (for name, e.g., `0.15` --> `0.16`)
+    1. Edit the second dict in the the list (for name: `devel` --> `stable`; for version: `dev` --> `stable`; and for url:
        `https://mne.tools/mne-bids/dev/` --> `https://mne.tools/mne-bids/<version>/`,
        where you adjust `<version>` appropriately)
-    1. edit the third dict in the list (for name: remove ` (stable)`; for version: add the version, e.g., `0.14`)
-- edit `whats_new.rst` according to the schema that was used for previous releases
-    - make sure you add the correct release date
-    - make sure that the release specific authors section is accurate and up to date
-    - run `git shortlog v0.15.0..HEAD --summary --numbered --email` (replace the version tag to the most recently released version)
+    1. Edit the third dict in the list (for name: remove ` (stable)`; for version: add the version, e.g., `0.14`)
+- Edit `whats_new.rst` according to the schema that was used for previous releases
+    - Make sure you add the correct release date
+    - Make sure that the release specific authors section is accurate and up to date
+    - Run `git shortlog v0.15.0..HEAD --summary --numbered --email` (replace the version tag to the most recently released version)
       to find contributor names for this release
-    - if necessary, update the `.mailmap` file at this point, so that each author/contributor has one identity (name+email), instead of several
-    - manually add authors who have done a lot of work (reviewing, advising, ...) but don't show up in the shortlog because they did not submit PRs
+    - If necessary, update the `.mailmap` file at this point, so that each author/contributor has one identity (name+email), instead of several
+    - Manually add authors who have done a lot of work (reviewing, advising, ...) but don't show up in the shortlog because they did not submit PRs
     - Then order the names alphabetically and add to the relevant section of the version-to-be-released's changelog
-- merge the PR into main using SQUASH and merge ... the release PR should be a single commit
+- Merge the PR into main using SQUASH and merge ... the release PR should be a single commit
 
 # Make the release and push it to PyPI
 
-- make an annotated tag for the version: `git tag -a -m "v0.15.0" v0.15.0 upstream/main`
-- push the tag to GitHub: `git push upstream v0.15.0`
-- use the GitHub feature "Releases" to make a new release on the newly pushed tag, for example, `v0.15.0`. Use `v0.15.0` also for the "Release title" field, and feel free to
+- Make an annotated tag for the version: `git tag -a -m "v0.15.0" v0.15.0 upstream/main`
+- Push the tag to GitHub: `git push upstream v0.15.0`
+- Use the GitHub feature "Releases" to make a new release on the newly pushed tag,
+  for example, `v0.15.0`. Use `v0.15.0` also for the "Release title" field, and feel free to
   "auto generate" release notes via GitHub
     - this should push the package to PyPI, see `.github/workflows/release.yml`
 
 # Prepare stable docs
 
-- wait until the most recent CI runs have completed (those triggered by pushing the tag!), look here: https://github.com/mne-tools/mne-bids/actions/workflows/unit_tests.yml
-- download the corresponding doc build artifacts from the `build_docs` GitHub action step
-- from main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
-- push the `maint/0.15` branch to upstream
-- on the `gh-pages` branch:
-    - first, look at the `git log` and squash as many meaningless commits since the last release as possible. These are the `doc updates [skip ci] ` commits ... we don't need to keep them. Simply find the last meaningful commit hash before a sequence of `doc updates [skip ci]` and then call `git rebase -i <hash>` with the hash you found, squashing all meaningless commits. Then commit and force push these updates to the gh-pages branch upstream.
-    - add a new folder `v0.15` where you put the contents of the doc build artifacts
-    - replace the contents of the `stable` folder with the same contents
-    - this is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
-    - push all of this, so that it's upstream in mne-tools's `gh-pages` branch
+- Wait until the most recent CI runs have completed (those triggered by pushing the tag!), look here: https://github.com/mne-tools/mne-bids/actions/workflows/unit_tests.yml
+- Download the corresponding doc build artifacts from the `build_docs` GitHub action step
+- From main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
+- Push the `maint/0.15` branch to upstream
+- On the `gh-pages` branch:
+    - First, have a look at the git log. You will see many commits of the type: `doc updates [skip ci]`.
+      These commits are auto-generated to push the most recent (dev) docs to the branch after every commit.
+      As part of the release of a new version, we squash these commits.
+      Simply find the last meaningful commit hash before a sequence of `doc updates [skip ci]`,
+      and then call `git rebase -i <hash>` with the hash you found, squashing all meaningless commits.
+      Then commit and force push these updates to the gh-pages branch upstream.
+    - Add a new folder `v0.15` where you put the contents of the doc build artifacts
+    - Replace the contents of the `stable` folder with the same contents
+    - This is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
+    - Push all of this, so that it's upstream in mne-tools's `gh-pages` branch
 
 # Cleaning up
 
-- close the `v0.15` milestone and project on GitHub ... open new milestone and project for next version, in case you did not do so already
-- move the newest changelog to `whats_new_previous_releases.rst` and edit `whats_new.rst` to reflect a new development cycle (it's "unreleased", and the subheadings won't have items)
+- Close the `v0.15` milestone and project on GitHub ... open new milestone and project for next version, in case you did not do so already
+- Move the newest changelog to `whats_new_previous_releases.rst` and edit `whats_new.rst` to reflect a new development cycle
+  (it's "unreleased", and the subheadings won't have items)
 
 # How to make a patch release
 
