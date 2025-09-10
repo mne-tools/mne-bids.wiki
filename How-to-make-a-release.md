@@ -25,6 +25,7 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
     - If you are using the "main"/"dev" version for external packages in your CIs (e.g., `mne`, `bids-validator`), you will need to adjust this to point to a specific commit or stable version.
     - Else this will lead to problems in the future, when an old release of `mne-bids` will still use the `main` version in the CIs, for building the docs, etc.
     - Furthermore, PyPI may reject the dist, if for example GitHub repos at specific commits are pinned as dependencies
+    - Check the latest commit to make sure it's green: https://github.com/mne-tools/mne-bids/commits/main/
     - Files to look at are:
         - `.github/workflows/unit_tests.yml`
         - `circleci/config.yml`
