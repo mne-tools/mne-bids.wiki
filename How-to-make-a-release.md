@@ -58,7 +58,7 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 - Use the GitHub feature "Releases" to make a new release on the newly pushed tag,
   for example, `v0.15.0`. Use `v0.15.0` also for the "Release title" field, and feel free to
   "auto generate" release notes via GitHub
-    - this should push the package to PyPI, see [`.github/workflows/release.yml](https://github.com/mne-tools/mne-bids/actions/workflows/release.yml)`
+    - this should push the package to PyPI, see [`.github/workflows/release.yml`](https://github.com/mne-tools/mne-bids/actions/workflows/release.yml)
 
 # Prepare stable docs
 
