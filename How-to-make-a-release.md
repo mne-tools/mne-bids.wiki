@@ -62,7 +62,7 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 
 # Prepare stable docs
 
-- Wait until the most recent CI runs have completed (those triggered by pushing the tag!), look here: https://github.com/mne-tools/mne-bids/actions/workflows/unit_tests.yml
+- Wait until the most recent CI runs have completed (those triggered by pushing the tag!), look here: https://github.com/mne-tools/mne-bids/actions/workflows/release.yml
 - Download the corresponding doc build artifacts from the `build_docs` GitHub action step
 - From main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
 - Push the `maint/0.15` branch to upstream
