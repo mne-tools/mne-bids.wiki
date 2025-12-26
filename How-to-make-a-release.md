@@ -73,12 +73,15 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
       These commits are auto-generated to push the most recent (dev) docs to the branch after every commit.
       As part of the release of a new version, we squash these commits.
       Simply find the last meaningful commit hash before a sequence of `doc updates [skip ci]`,
-      and then call `git rebase -i <hash>` with the hash you found, squashing all meaningless commits.
-      Then commit and force push these updates to the gh-pages branch upstream.
+      and then call `git reset --soft <hash>` with the hash you found, then make a new commit from
+      the now-staged automatic doc updates with commit message `REL: v0.15` (or similar).
+      
+      Don't force push these updates to the gh-pages branch upstream yet
+      (wait until you've created the new doc folder and copied it to stable).
     - Add a new folder `v0.15` where you put the contents of the doc build artifacts
     - Replace the contents of the `stable` folder with the same contents
     - This is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
-    - Push all of this, so that it's upstream in mne-tools's `gh-pages` branch
+    - Add that change to the prior squash (`git commit --amend`) and force-push all of this, so that it's upstream in mne-bids's `gh-pages` branch
 
 # Cleaning up
 
