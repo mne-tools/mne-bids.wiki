@@ -1,4 +1,25 @@
-# 2020-03-24 to date
+# 2026-10 to date
+
+relevant issues and PRs:
+- https://github.com/mne-tools/mne-bids/pull/1668
+
+**General workflow:**
+
+- CircleCI builds the documentation on each PR and uploads artifacts for inspection
+- the *docs-deploy* job runs on `main` and on every `maint/X.Y` branch, and publishes with [docstacks](https://github.com/larsoner/docstacks):
+    - `main` is deployed to the `dev` directory on the `gh-pages` branch
+    - `maint/X.Y` is deployed to the `X.Y` directory; the first deploy of a version newer than the current stable one also repoints `stable` and updates the version switcher, in the same commit
+    - old history is squashed automatically every ~20 deploys, so `gh-pages` is force-pushed from time to time: refresh a local clone with `git fetch origin && git reset --hard origin/gh-pages`
+- On the `gh-pages` branch:
+    - one directory per version (`0.1`, `0.2`, ..., without a `v`), plus `dev`
+    - `stable` is a symlink to the current stable version's directory (GitHub Pages serves symlinks), so nothing is duplicated
+    - `v0.1` to `v0.19` are symlinks to the renamed directories, kept so that links from before the change still work; newer versions do not get one
+    - `versions.json` lists the versions for the dropdown menu; it is written by docstacks, never by hand
+    - `index.html`, `.nojekyll`, `assets` and `.circleci` are not managed by docstacks and are left alone
+- Each documentation build reads the dropdown from `https://mne.tools/mne-bids/versions.json`, and shows a banner when it is not the stable version
+    - Docs built before this change (0.19 and older) instead read `doc/_static/versions.json` from the `main` branch of the repository. That file is frozen: it must stay where it is, and does not need to be edited for releases.
+
+# 2020-03-24 until 2026-10
 
 relevant issues and PRs:
 - https://github.com/mne-tools/mne-bids/pull/364

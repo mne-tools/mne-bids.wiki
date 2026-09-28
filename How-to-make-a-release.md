@@ -27,20 +27,13 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
     - Furthermore, PyPI may reject the dist, if for example GitHub repos at specific commits are pinned as dependencies
     - Check the latest commit to make sure it's green: https://github.com/mne-tools/mne-bids/commits/main/
     - Files to look at are:
-        - `.github/workflows/unit_tests.yml`
-        - `circleci/config.yml`
+        - `.github/workflows/tests.yml`
+        - `.circleci/config.yml` (the `maint/X.Y` copy of this file is what builds the published stable docs, including for later patch releases)
         - `pyproject.toml`
     - You may also want to check that all tests and building the docs pass locally on your machine
 
 # Start a new PR, preparing a release
 
-- Add new lines to the `doc/_static/versions.json` file to reflect a new release
-    1. Copy the first dict in the list and paste it right below
-    1. Increment the version value in the first dict in the list dict by a minor step (for name, e.g., `0.15` --> `0.16`)
-    1. Edit the second dict in the the list (for name: `devel` --> `stable`; for version: `dev` --> `stable`; and for url:
-       `https://mne.tools/mne-bids/dev/` --> `https://mne.tools/mne-bids/<version>/`,
-       where you adjust `<version>` appropriately)
-    1. Edit the third dict in the list (for name: remove ` (stable)`; for version: add the version, e.g., `0.14`)
 - Edit `whats_new.rst` according to the schema that was used for previous releases
     - Make sure you add the correct release date
     - Make sure that the release specific authors section is accurate and up to date
@@ -59,29 +52,25 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
   for example, `v0.15.0`. Use `v0.15.0` also for the "Release title" field, and feel free to
   "auto generate" release notes via GitHub
     - this should push the package to PyPI, see [`.github/workflows/release.yml`](https://github.com/mne-tools/mne-bids/actions/workflows/release.yml)
+    - once the upload has finished, the same workflow opens an issue on the [conda-forge feedstock](https://github.com/conda-forge/mne-bids-feedstock/issues) asking its bot for the version bump PR (see [Updating the conda package](#updating-the-conda-package))
 
-# Prepare stable docs
+# Publish the stable docs
+
+The docs are deployed by CircleCI through [docstacks](https://github.com/larsoner/docstacks), see the [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup). Nothing on the `gh-pages` branch is edited by hand.
 
 - Wait until the most recent CI runs have completed (those triggered by pushing the tag!), look here:
   - https://github.com/mne-tools/mne-bids/actions/workflows/release.yml
-  - https://github.com/mne-tools/mne-bids/actions/workflows/unit_tests.yml
-- Download the corresponding doc build artifacts from the `build_docs` GitHub action step
+  - https://github.com/mne-tools/mne-bids/actions/workflows/tests.yml
 - From main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
-- Push the `maint/0.15` branch to upstream
-- On the `gh-pages` branch:
-    - First, have a look at the git log. You will see many commits of the type: `doc updates [skip ci]`.
-      These commits are auto-generated to push the most recent (dev) docs to the branch after every commit.
-      As part of the release of a new version, we squash these commits.
-      Simply find the last meaningful commit hash before a sequence of `doc updates [skip ci]`,
-      and then call `git reset --soft <hash>` with the hash you found, then make a new commit from
-      the now-staged automatic doc updates with commit message `REL: v0.15` (or similar).
-      
-      Don't force push these updates to the gh-pages branch upstream yet
-      (wait until you've created the new doc folder and copied it to stable).
-    - Add a new folder `v0.15` where you put the contents of the doc build artifacts
-    - Replace the contents of the `stable` folder with the same contents
-    - This is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
-    - Add that change to the prior squash (`git commit --amend`) and force-push all of this, so that it's upstream in mne-bids's `gh-pages` branch
+- Push the `maint/0.15` branch to upstream. CircleCI then builds the docs from that branch, deploys them to `0.15/`, and because `0.15` is newer than the current stable version, repoints the `stable` symlink and updates the version switcher, all in one commit. The next deploy from `main` relabels the development entry.
+- Once the `docs-deploy` job has finished and GitHub Pages has published, check that https://mne.tools/mne-bids/stable/ shows the new version and that the version dropdown lists it as stable. Optionally validate the switcher (the ignored versions were built before the current scheme and cannot match):
+  ```console
+  $ pip install "docstacks @ git+https://github.com/larsoner/docstacks"
+  $ python -m docstacks validate https://mne.tools/mne-bids/versions.json --check-urls --check-match \
+      --ignore 0.19 --ignore 0.18 --ignore 0.17 --ignore 0.16 --ignore 0.15 --ignore 0.12 --ignore 0.11 \
+      --ignore 0.10 --ignore 0.9 --ignore 0.8 --ignore 0.7 --ignore 0.6 --ignore 0.5 --ignore 0.4 \
+      --ignore 0.3 --ignore 0.2 --ignore 0.1
+  ```
 
 # Cleaning up
 
@@ -107,7 +96,7 @@ Once you have added all commits that you want to release to the branch, continue
 - From the `maint/0.15` (for example) branch, make an annotated tag for the version: `git tag -a -m "v0.15.1" v0.15.1 upstream/main`
 - Push the tag upstream: `git push upstream v0.15.1` and make a GitHub release of the version, using the new tag
     - this will build the distribution and push it to PyPI
-- Download the appropriate build artifacts for the docs as for a normal release and push the built docs to the `v0.15` and `stable` folders on the `gh-pages` branch
+- The docs need no manual step: every push to `maint/0.15` makes CircleCI rebuild and redeploy `0.15/` (and with it `stable`, which is a symlink to it)
 
 # Updating the conda package
 
@@ -119,7 +108,9 @@ found at [recipe/meta.yaml](https://github.com/conda-forge/mne-bids-feedstock/bl
 
 Whenever a new version of `mne-bids` is published on PyPI, a `conda-forge` bot
 will automatically open a Pull Request (PR) to update the following parts of
-`meta.yaml`:
+`meta.yaml` (our release workflow speeds this up by opening an issue titled
+"@conda-forge-admin, please update version" on the feedstock; if that issue is
+missing, open it by hand with that exact title):
 
 - version number, e.g. `{% set version = "0.3" %}`
 
