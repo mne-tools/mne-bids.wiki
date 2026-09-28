@@ -61,7 +61,8 @@ The docs are deployed by CircleCI through [docstacks](https://github.com/larsone
   - https://github.com/mne-tools/mne-bids/actions/workflows/release.yml
   - https://github.com/mne-tools/mne-bids/actions/workflows/tests.yml
 - From main, branch off a `maint/0.15` branch (*or whatever the version-to-be-released is*; NOTE: skip the patch version!)
-- Push the `maint/0.15` branch to upstream. CircleCI then builds the docs from that branch, deploys them to `0.15/`, and because `0.15` is newer than the current stable version, repoints the `stable` symlink and updates the version switcher, all in one commit. The next deploy from `main` relabels the development entry.
+- On that branch, edit `pyproject.toml` to have `version = "0.15.0"` instead of `dynamic = ["version"]`. Without this, any later commit on the branch gets a version like `0.15.1.dev3`, and docs built from it would be labeled as the development version.
+- Commit that change and push the `maint/0.15` branch to upstream. CircleCI then builds the docs from that branch, deploys them to `0.15/`, and because `0.15` is newer than the current stable version, repoints the `stable` symlink and updates the version switcher, all in one commit. The next deploy from `main` relabels the development entry.
 - Once the `docs-deploy` job has finished and GitHub Pages has published, check that https://mne.tools/mne-bids/stable/ shows the new version and that the version dropdown lists it as stable. Optionally validate the switcher (the ignored versions were built before the current scheme and cannot match):
   ```console
   $ pip install "docstacks @ git+https://github.com/larsoner/docstacks"
@@ -92,6 +93,7 @@ Please be familiar with the usual release protocol (see above) before proceeding
 
 Once you have added all commits that you want to release to the branch, continue as follows:
 
+- Bump the version in `pyproject.toml` to `version = "0.15.1"`, commit, and push to `maint/0.15` (the version is static on `maint/*` branches, so the tag alone does not set it)
 - Make a GitHub release as for a normal release, with the new tag `v0.15.1` and, importantly, **`maint/0.15` as the target instead of `main`**
     - this will build the distribution and push it to PyPI
 - The docs need no manual step: every push to `maint/0.15` makes CircleCI rebuild and redeploy `0.15/` (and with it `stable`, which is a symlink to it)
