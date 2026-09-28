@@ -1,7 +1,7 @@
 # 2026-10 to date
 
 relevant issues and PRs:
-- https://github.com/mne-tools/mne-bids/pull/1668
+- https://github.com/mne-tools/mne-bids/pull/1669
 
 **General workflow:**
 

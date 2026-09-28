@@ -46,11 +46,10 @@ For a **patch** release, see [How to make a patch release](#how-to-make-a-patch-
 
 # Make the release and push it to PyPI
 
-- Make an annotated tag for the version: `git tag -a -m "v0.15.0" v0.15.0 upstream/main`
-- Push the tag to GitHub: `git push upstream v0.15.0`
-- Use the GitHub feature "Releases" to make a new release on the newly pushed tag,
-  for example, `v0.15.0`. Use `v0.15.0` also for the "Release title" field, and feel free to
-  "auto generate" release notes via GitHub
+- Use the GitHub feature "Releases" to [draft a new release](https://github.com/mne-tools/mne-bids/releases/new):
+  type the new tag (for example, `v0.15.0`) into "Choose a tag" and pick "Create new tag on publish",
+  leave the target as `main`, use `v0.15.0` also for the "Release title" field, and feel free to
+  "auto generate" release notes via GitHub. Publishing creates the tag; there is no need to make or push one by hand.
     - this should push the package to PyPI, see [`.github/workflows/release.yml`](https://github.com/mne-tools/mne-bids/actions/workflows/release.yml)
     - once the upload has finished, the same workflow opens an issue on the [conda-forge feedstock](https://github.com/conda-forge/mne-bids-feedstock/issues) asking its bot for the version bump PR (see [Updating the conda package](#updating-the-conda-package))
 
@@ -93,8 +92,7 @@ Please be familiar with the usual release protocol (see above) before proceeding
 
 Once you have added all commits that you want to release to the branch, continue as follows:
 
-- From the `maint/0.15` (for example) branch, make an annotated tag for the version: `git tag -a -m "v0.15.1" v0.15.1 upstream/main`
-- Push the tag upstream: `git push upstream v0.15.1` and make a GitHub release of the version, using the new tag
+- Make a GitHub release as for a normal release, with the new tag `v0.15.1` and, importantly, **`maint/0.15` as the target instead of `main`**
     - this will build the distribution and push it to PyPI
 - The docs need no manual step: every push to `maint/0.15` makes CircleCI rebuild and redeploy `0.15/` (and with it `stable`, which is a symlink to it)
 
